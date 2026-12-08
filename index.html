@@ -3,37 +3,36 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Revisão — Computação de Alto Desempenho (C &amp; OpenMP)</title>
+<title>Revisão — Gestão de Dados (Aulas 5 a 8)</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#090e14;
-  --card:#111923;
-  --bord:#1f2e40;
-  --a1:#10b981;
-  --a2:#34d399;
-  --a3:#06b6d4;
+  --bg:#090f15;
+  --card:#111b26;
+  --bord:#1f3144;
+  --a1:#06b6d4;
+  --a2:#22d3ee;
+  --a3:#10b981;
   --a4:#3b82f6;
   --a5:#f59e0b;
   --a6:#f43f5e;
   --a7:#a855f7;
   --text:#e6edf3;
-  --muted:#8b9eb0;
-  --code:#070b10
+  --muted:#8da0b4
 }
 html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.68}
-header{background:linear-gradient(135deg,#0d1b24,#090e14);border-bottom:1px solid var(--bord);padding:2.8rem 2rem 2.3rem;text-align:center;position:relative;overflow:hidden}
-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(16,185,129,.16),transparent 68%);pointer-events:none}
-.badge{display:inline-block;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:var(--a2);font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;border-radius:999px;margin-bottom:1rem}
+header{background:linear-gradient(135deg,#0d1d29,#090f15);border-bottom:1px solid var(--bord);padding:2.8rem 2rem 2.3rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(6,182,212,.16),transparent 68%);pointer-events:none}
+.badge{display:inline-block;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.38);color:var(--a2);font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;border-radius:999px;margin-bottom:1rem}
 header h1{font-size:clamp(1.6rem,4vw,2.45rem);font-weight:800;background:linear-gradient(135deg,#f8fafc 25%,var(--a2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.45rem}
 header p{color:var(--muted);font-size:.94rem;max-width:720px;margin:0 auto}
 .mpills{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:1.25rem}
 .mpill{background:var(--card);border:1px solid var(--bord);border-radius:999px;padding:.26rem .82rem;font-size:.77rem;color:var(--muted)}
 .mpill span{color:var(--text);font-weight:600}
-.print-btn{margin-top:1.2rem;display:inline-flex;align-items:center;gap:.45rem;background:rgba(16,185,129,.14);border:1px solid var(--a1);color:var(--a2);padding:.46rem 1.15rem;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s}
-.print-btn:hover{background:var(--a1);color:#090e14}
-.tabs{position:sticky;top:0;z-index:100;background:rgba(9,14,20,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--bord);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
+.print-btn{margin-top:1.2rem;display:inline-flex;align-items:center;gap:.45rem;background:rgba(6,182,212,.14);border:1px solid var(--a1);color:var(--a2);padding:.46rem 1.15rem;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s}
+.print-btn:hover{background:var(--a1);color:#090f15}
+.tabs{position:sticky;top:0;z-index:100;background:rgba(9,15,21,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--bord);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex-shrink:0;background:none;border:none;cursor:pointer;color:var(--muted);font-size:.82rem;font-weight:600;padding:.9rem 1.15rem;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
 .tab:hover{color:var(--text)}
@@ -59,527 +58,437 @@ main{max-width:1060px;margin:0 auto;padding:2.4rem 1.5rem 5rem}
 .card ul,.card ol{padding-left:1.15rem}
 .card strong{color:var(--text)}
 .hl{border-radius:10px;padding:.92rem 1.2rem;margin:1rem 0;font-size:.84rem;color:var(--text)}
-.hlg{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.26)}.hlg strong{color:var(--a2)}
-.hlc{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.26)}.hlc strong{color:var(--a3)}
+.hlc{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.28)}.hlc strong{color:var(--a2)}
+.hlg{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.26)}.hlg strong{color:var(--a3)}
 .hlb{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.26)}.hlb strong{color:var(--a4)}
 .hly{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.26)}.hly strong{color:var(--a5)}
 .hlr{background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.26)}.hlr strong{color:var(--a6)}
 .hlv{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.26)}.hlv strong{color:var(--a7)}
+.quote{background:linear-gradient(135deg,rgba(6,182,212,.09),rgba(16,185,129,.05));border:1px solid rgba(6,182,212,.26);border-radius:12px;padding:1.1rem 1.4rem;margin:1rem 0;font-style:italic;color:var(--text);font-size:.87rem}
 .tw{overflow-x:auto;margin:1rem 0;border-radius:10px;border:1px solid var(--bord)}
 table{width:100%;border-collapse:collapse;font-size:.82rem}
-thead th{background:rgba(16,185,129,.12);color:var(--a2);font-weight:700;text-align:left;padding:.62rem .9rem}
+thead th{background:rgba(6,182,212,.13);color:var(--a2);font-weight:700;text-align:left;padding:.62rem .9rem}
 tbody td{padding:.55rem .9rem;border-top:1px solid var(--bord);color:var(--muted)}
 tbody td strong{color:var(--text)}
 tbody tr:hover td{background:rgba(255,255,255,.02)}
 .tl{position:relative;padding-left:2rem}
 .tl::before{content:'';position:absolute;left:.65rem;top:.4rem;width:2px;height:calc(100% - .8rem);background:linear-gradient(to bottom,var(--a1),var(--a3),var(--a7));border-radius:2px}
-.ti{position:relative;margin-bottom:1.1rem}
+.ti{position:relative;margin-bottom:1.05rem}
 .dot{position:absolute;left:-1.45rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--a1);border:2px solid var(--bg)}
-.ti:nth-child(2) .dot{background:var(--a3)}.ti:nth-child(3) .dot{background:var(--a4)}.ti:nth-child(4) .dot{background:var(--a5)}.ti:nth-child(5) .dot{background:var(--a6)}
+.ti:nth-child(2) .dot{background:var(--a3)}.ti:nth-child(3) .dot{background:var(--a4)}.ti:nth-child(4) .dot{background:var(--a5)}.ti:nth-child(5) .dot{background:var(--a6)}.ti:nth-child(6) .dot{background:var(--a7)}
 .ti h4{font-size:.9rem;font-weight:700;color:var(--text)}
 .ti p{font-size:.82rem;color:var(--muted);margin-top:.2rem}
 .bta{border-top:3px solid var(--a1)!important}
-.btb{border-top:3px solid var(--a3)!important}
-.btc{border-top:3px solid var(--a4)!important}
+.btg{border-top:3px solid var(--a3)!important}
+.btb{border-top:3px solid var(--a4)!important}
 .bty{border-top:3px solid var(--a5)!important}
 .btr{border-top:3px solid var(--a6)!important}
 .btv{border-top:3px solid var(--a7)!important}
-.tag{display:inline-block;padding:.14rem .52rem;border-radius:6px;font-size:.72rem;font-weight:700;margin-right:.3rem}
-.tag-g{background:rgba(16,185,129,.15);color:var(--a2)}
-.tag-c{background:rgba(6,182,212,.15);color:var(--a3)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:50%;font-size:.72rem;font-weight:800;margin-right:.45rem;flex-shrink:0;vertical-align:middle;background:rgba(6,182,212,.16);color:var(--a2)}
+.tag{display:inline-block;padding:.14rem .52rem;border-radius:6px;font-size:.72rem;font-weight:700;margin:.12rem .25rem .12rem 0}
+.tag-c{background:rgba(6,182,212,.15);color:var(--a2)}
+.tag-g{background:rgba(16,185,129,.15);color:var(--a3)}
 .tag-y{background:rgba(245,158,11,.15);color:var(--a5)}
 .tag-r{background:rgba(244,63,94,.15);color:var(--a6)}
 .tag-v{background:rgba(168,85,247,.15);color:var(--a7)}
-pre{background:var(--code);border:1px solid var(--bord);border-radius:9px;padding:.95rem 1.15rem;overflow-x:auto;font-family:'Consolas','Fira Code',monospace;font-size:.81rem;color:#cbd5e1;margin:.7rem 0;line-height:1.52}
-code{font-family:'Consolas','Fira Code',monospace;background:rgba(16,185,129,.12);color:var(--a2);padding:.12rem .38rem;border-radius:4px;font-size:.82rem}
-pre code{background:none;color:inherit;padding:0;font-size:inherit}
-.formula{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.3);border-radius:10px;padding:.9rem 1.2rem;text-align:center;font-family:'Cambria Math','Segoe UI',serif;font-size:1.05rem;font-weight:700;color:var(--a3);margin:.8rem 0}
-#top{position:fixed;bottom:2rem;right:1.5rem;background:var(--a1);color:#090e14;border:none;border-radius:999px;width:2.7rem;height:2.7rem;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 4px 18px rgba(16,185,129,.35);display:none;place-items:center;transition:transform .2s}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.85rem;margin:1rem 0}
+.kpi{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:1rem;text-align:center}
+.kpi .val{font-size:1.35rem;font-weight:800;color:var(--a6);margin-bottom:.25rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted);line-height:1.4}
+#top{position:fixed;bottom:2rem;right:1.5rem;background:var(--a1);color:#090f15;border:none;border-radius:999px;width:2.7rem;height:2.7rem;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 4px 18px rgba(6,182,212,.35);display:none;place-items:center;transition:transform .2s}
 #top:hover{transform:scale(1.1)}#top.show{display:grid}
 
 @media print{
-  :root{--bg:#fff;--card:#fff;--bord:#cbd5e1;--text:#0f172a;--muted:#334155;--a1:#047857;--a2:#065f46;--a3:#0369a1;--a4:#1d4ed8;--a5:#b45309;--a6:#be123c;--a7:#6d28d9;--code:#f1f5f9}
-  body{background:#fff;color:#0f172a;font-size:9.3pt}
-  header{background:#f8fafc;padding:1.4rem;border-bottom:2px solid #047857}
-  header h1{-webkit-text-fill-color:#047857;color:#047857}
+  :root{--bg:#fff;--card:#fff;--bord:#cbd5e1;--text:#0f172a;--muted:#334155;--a1:#0891b2;--a2:#0e7490;--a3:#047857;--a4:#1d4ed8;--a5:#b45309;--a6:#be123c;--a7:#6d28d9}
+  body{background:#fff;color:#0f172a;font-size:9.2pt}
+  header{background:#f8fafc;padding:1.4rem;border-bottom:2px solid #0891b2}
+  header h1{-webkit-text-fill-color:#0891b2;color:#0891b2}
   .tabs,.print-btn,#top{display:none!important}
   .sec{display:block!important;page-break-before:always;margin-bottom:2rem}
   .sec:first-of-type{page-break-before:avoid}
-  .card,.hl,.tw,tr,pre,.formula{page-break-inside:avoid}
+  .card,.hl,.tw,tr,.quote,.kpi{page-break-inside:avoid}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="badge">⚡ Sistemas de Informação · Computação de Alto Desempenho</div>
-  <h1>Linguagem C &amp; Programação Paralela com OpenMP</h1>
-  <p>Resumo completo das Aulas 9 a 15 · Prof. Silas Santos · Fundamentos de C, Ponteiros, Memória, Lei de Amdahl, Falso Compartilhamento, Sincronização, Laços Paralelos, Tasks e SIMD.</p>
+  <div class="badge">🗄️ Gestão de Dados · Aulas 5 a 8 · Prof. Jefté Goes</div>
+  <h1>Modelagem, Armazenamento, Segurança e Integração de Dados</h1>
+  <p>Resumo estruturado das 4 apresentações (54 slides) · Do modelo conceitual às arquiteturas de armazenamento, proteção corporativa e pipelines ETL/ELT.</p>
   <div class="mpills">
-    <div class="mpill">📚 <span>7 PDFs · 171 Slides</span></div>
-    <div class="mpill">💻 <span>Aulas 9–10: Linguagem C</span></div>
-    <div class="mpill">⚡ <span>Aula 11: OpenMP &amp; Amdahl</span></div>
-    <div class="mpill">🔥 <span>Aulas 12–13: Cache &amp; Sincronização</span></div>
-    <div class="mpill">🔄 <span>Aulas 14–15: Loops, Tasks &amp; SIMD</span></div>
+    <div class="mpill">📐 <span>Aula 5: Modelagem e Projeto</span></div>
+    <div class="mpill">💾 <span>Aula 6: Armazenamento &amp; Operações</span></div>
+    <div class="mpill">🔐 <span>Aula 7: Segurança de Dados</span></div>
+    <div class="mpill">🔗 <span>Aula 8: Integração &amp; ETL/ELT</span></div>
   </div>
   <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar como PDF</button>
 </header>
 
 <nav class="tabs">
-  <button class="tab active" onclick="show('a1',this)">💻 1. Intro a C (Aula 9)</button>
-  <button class="tab" onclick="show('a2',this)">🧠 2. Dados &amp; Ponteiros (Aula 10)</button>
-  <button class="tab" onclick="show('a3',this)">⚡ 3. OpenMP &amp; Amdahl (Aula 11)</button>
-  <button class="tab" onclick="show('a4',this)">🔥 4. Cache &amp; Sincronização (12–13)</button>
-  <button class="tab" onclick="show('a5',this)">🔄 5. Laços &amp; Schedule (Aula 14)</button>
-  <button class="tab" onclick="show('a6',this)">🧩 6. Tasks, Escopo &amp; SIMD (Aula 15)</button>
+  <button class="tab active" onclick="show('a5',this)">📐 1. Modelagem (Aula 5)</button>
+  <button class="tab" onclick="show('a6',this)">💾 2. Armazenamento (Aula 6)</button>
+  <button class="tab" onclick="show('a7',this)">🔐 3. Segurança (Aula 7)</button>
+  <button class="tab" onclick="show('a8',this)">🔗 4. Integração &amp; ETL/ELT (Aula 8)</button>
+  <button class="tab" onclick="show('a9',this)">🎯 5. Guia Rápido de Prova</button>
 </nav>
 
 <main>
 
-<!-- ==================== ABA 1: AULA 9 - INTRO A C ==================== -->
-<section id="a1" class="sec active">
+<!-- ==================== ABA 1: AULA 5 - MODELAGEM ==================== -->
+<section id="a5" class="sec active">
   <div class="sh">
-    <div class="si" style="background:rgba(16,185,129,.12);color:var(--a2)">💻</div>
+    <div class="si" style="background:rgba(6,182,212,.12);color:var(--a2)">📐</div>
     <div>
-      <h2>1. Introdução à Linguagem C (Aula 9)</h2>
-      <p>Fluxo de compilação · Características · Tipos primitivos · Operadores · Estruturas de decisão e repetição</p>
+      <h2>1. Modelagem e Projeto de Dados (Aula 5)</h2>
+      <p>Conceito · Modelagem × Arquitetura · 3 Níveis · Entidades, Chaves e Normalização · Ferramentas</p>
     </div>
   </div>
 
-  <div class="hl hlg">
-    <strong>Por que C em Alto Desempenho?</strong> C é uma linguagem de <strong>nível intermediário</strong>: combina legibilidade de alto nível com controle direto de hardware e memória. É usada em Sistemas Operacionais (Linux, Windows, Unix), drivers, sistemas embarcados (Arduino), compiladores (GCC), bancos de dados (MySQL) e jogos.
+  <div class="hl hlc">
+    <strong>O que é Modelagem de Dados?</strong> Processo de criar uma <strong>representação visual</strong> de um sistema de informação (ou parte dele) para comunicar como os dados são estruturados e como se relacionam — representando <strong>Dados</strong> (o que armazenar), <strong>Relacionamentos</strong> (como se conectam), <strong>Organização</strong> (agrupamento) e <strong>Atributos</strong> (características).
   </div>
 
-  <div class="sub">⚙️ Fluxo de Compilação em C &amp; Comando GCC</div>
-  <div class="card bta">
-    <p><strong>Pipeline de Build:</strong> <code>Código Fonte (.c)</code> &rarr; <strong>Pré-processador</strong> (Código Pré-processado) &rarr; <strong>Compilador</strong> (Assembly) &rarr; <strong>Montador / Assembler</strong> (Código Objeto <code>.o</code>) &rarr; <strong>LinkEditor</strong> (Executável <code>.exe</code>).</p>
-    <pre><code>gcc hello.c -o hello -Wall -Wextra
-# -o     : define o nome do executável de saída
-# -Wall  : ativa avisos principais do compilador
-# -Wextra: ativa avisos adicionais (boas práticas)</code></pre>
-    <p><strong>Características do C:</strong> Compilada · Portável · Alta eficiência/desempenho · Acesso de baixo nível · Estruturada e procedural · Tipagem estática · <strong>Case-Sensitive</strong> (<code>idade</code> &ne; <code>Idade</code>).</p>
+  <div class="sub">⚖️ Modelagem de Dados × Arquitetura de Dados (5 Diferenças)</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Aspecto</th><th>Modelagem de Dados</th><th>Arquitetura de Dados</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Foco</strong></td><td>Representação e organização dos dados</td><td>Infraestrutura, plataformas e ecossistema</td></tr>
+        <tr><td><strong>Precisão</strong></td><td>Estrutura e consistência</td><td>Segurança, proteção e disponibilidade</td></tr>
+        <tr><td><strong>Visão</strong></td><td>Conjunto de conceitos de negócio</td><td>Organização inteira (visão ampla)</td></tr>
+        <tr><td><strong>Resultado</strong></td><td>Modelo da realidade</td><td>Ecossistema completo de dados</td></tr>
+        <tr><td><strong>Pergunta-chave</strong></td><td><em>"Como os dados se relacionam?"</em></td><td><em>"Onde e como eles vivem?"</em></td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="sub">📚 Bibliotecas Padrão &amp; Tipos Primitivos</div>
-  <div class="grid g2">
-    <div class="card btb">
-      <h3>Principais Diretivas <code>#include</code></h3>
-      <ul>
-        <li><code>#include &lt;stdio.h&gt;</code> — Entrada e saída (<code>printf</code>, <code>scanf</code>, <code>puts</code>, <code>gets</code>)</li>
-        <li><code>#include &lt;stdlib.h&gt;</code> — Funções padrão e memória (<code>malloc</code>, <code>free</code>, <code>exit</code>)</li>
-        <li><code>#include &lt;math.h&gt;</code> — Funções matemáticas (<code>sqrt</code>, <code>pow</code>, etc.)</li>
-        <li><code>#include &lt;string.h&gt;</code> — Manipulação de strings (<code>strcpy</code>, <code>strcat</code>, <code>strlen</code>, <code>strcmp</code>)</li>
-      </ul>
-      <p style="margin-top:.4rem"><strong>Dicas:</strong> Sempre encerrar comandos com <code>;</code> · Salvar e recompilar após cada edição · Comentários: <code>// linha</code> ou <code>/* bloco */</code>.</p>
-    </div>
-    <div class="card btc">
-      <h3>Tipos Primitivos e Tamanhos</h3>
-      <div class="tw" style="margin:.4rem 0 0">
-        <table>
-          <thead><tr><th>Tipo</th><th>Bits</th><th>Intervalo / Uso</th></tr></thead>
-          <tbody>
-            <tr><td><code>bool</code></td><td>8</td><td><code>0</code> (false) ou <code>1</code> (true)</td></tr>
-            <tr><td><code>char</code></td><td>8</td><td>±128 (com sinal) ou 0–255 (sem sinal)</td></tr>
-            <tr><td><code>int</code></td><td>32</td><td>±2.147.483.648 ou 0–4.294.967.296</td></tr>
-            <tr><td><code>float</code></td><td>32</td><td>Ponto flutuante (±1.4e-45 até 3.4e+38)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div class="sub">🔢 Operadores e Estruturas de Controle</div>
+  <div class="sub">🏗️ Os 3 Níveis de Modelagem &amp; Processo em 6 Passos</div>
   <div class="grid g3">
     <div class="card bta">
-      <h3>Operadores</h3>
-      <ul>
-        <li><strong>Aritméticos:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (divisão inteira entre ints), <code>%</code> (módulo/resto), <code>++</code>, <code>--</code></li>
-        <li><strong>Relacionais:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></li>
-        <li><strong>Lógicos:</strong> <code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</li>
-      </ul>
+      <h3>01. Modelo Conceitual</h3>
+      <p><strong>Visão de negócio:</strong> Quais entidades existem e como se relacionam? Independente de SGBD.</p>
     </div>
-    <div class="card bty">
-      <h3>Decisão</h3>
-      <ul>
-        <li><strong>Condicional Simples:</strong> <code>if (cond) { ... }</code></li>
-        <li><strong>Condicional Composto:</strong> <code>if (cond) { ... } else { ... }</code></li>
-        <li><strong>Condicional Seletivo:</strong> <code>switch (var) { case X: ... break; default: ... }</code> (ideal para múltipla escolha)</li>
-      </ul>
-    </div>
-    <div class="card btv">
-      <h3>Repetição (Laços)</h3>
-      <ul>
-        <li><strong><code>while</code> (Pré-teste):</strong> Testa a condição <em>antes</em> de executar; pode rodar 0 vezes.</li>
-        <li><strong><code>do...while</code> (Pós-teste):</strong> Testa no <em>final</em>; garante pelo menos 1 execução.</li>
-        <li><strong><code>for</code> (Determinado):</strong> 3 partes — início, condição de parada e incremento.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== ABA 2: AULA 10 - DADOS, FUNÇÕES E PONTEIROS ==================== -->
-<section id="a2" class="sec">
-  <div class="sh">
-    <div class="si" style="background:rgba(6,182,212,.12);color:var(--a3)">🧠</div>
-    <div>
-      <h2>2. Estruturas de Dados, Strings, Funções e Ponteiros (Aula 10)</h2>
-      <p>Vetores e matrizes · Strings terminadas em '\0' · Passagem por valor vs. ponteiro · Stack vs. Heap (malloc/free)</p>
-    </div>
-  </div>
-
-  <div class="sub">📦 Estruturas de Dados, Vetores e Matrizes</div>
-  <div class="grid g2">
-    <div class="card btb">
-      <h3>Classificação &amp; Vetores (Arrays)</h3>
-      <ul>
-        <li><strong>Lineares:</strong> Vetores/Matrizes, Listas encadeadas, Pilhas, Filas.</li>
-        <li><strong>Não Lineares:</strong> Árvores e Grafos.</li>
-        <li><strong>Vetor:</strong> Conjunto de elementos <strong>consecutivos em memória</strong>, todos do mesmo tipo, acessados por índice a partir de um único nome. <em>Cuidado:</em> C não bloqueia acesso fora dos limites do vetor!</li>
-      </ul>
-    </div>
-    <div class="card bta">
-      <h3>Matrizes Multidimensionais</h3>
-      <p>Vetores de 2 ou mais dimensões (sem limite teórico de dimensões):</p>
-      <pre><code>float Notas[Prova][Aluno];        // 2D
-float Notas[Turma][Prova][Aluno]; // 3D</code></pre>
-    </div>
-  </div>
-
-  <div class="sub">🔤 Strings em C e Biblioteca <code>&lt;string.h&gt;</code></div>
-  <div class="hl hlc">
-    <strong>C não possui um tipo nativo <code>string</code>!</strong> Uma string é um <strong>vetor de <code>char</code> terminado pelo caractere nulo <code>'\0'</code></strong>. Por isso: <code>'a'</code> (aspas simples = 1 char) &ne; <code>"a"</code> (aspas duplas = <code>{'a', '\0'}</code>). Sempre reserve +1 posição para o <code>'\0'</code>!
-  </div>
-  <div class="grid g2">
-    <div class="card bty">
-      <h3>Leitura e Escrita de Strings</h3>
-      <ul>
-        <li><code>scanf("%s", nome)</code> — <strong>NÃO usa <code>&amp;</code></strong>; para ao encontrar espaço, tab ou Enter.</li>
-        <li><code>printf("%s", nome)</code> — Imprime até encontrar <code>'\0'</code>.</li>
-        <li><code>gets(nome)</code> — Lê várias palavras com espaços.</li>
-        <li><code>puts(nome)</code> — Imprime a string e quebra a linha automaticamente.</li>
-      </ul>
-    </div>
-    <div class="card btv">
-      <h3>Funções de <code>&lt;string.h&gt;</code></h3>
-      <ul>
-        <li><code>strcpy(dest, orig)</code> — Copia a string de origem para destino.</li>
-        <li><code>strcat(dest, orig)</code> — Concatena origem ao final do destino (cuidado com tamanho!).</li>
-        <li><code>strlen(str)</code> — Retorna a quantidade de caracteres válidos (sem contar <code>'\0'</code>).</li>
-        <li><code>strcmp(s1, s2)</code> — Compara via tabela ASCII: <code>0</code> (iguais), <code>&gt; 0</code> (s1 maior), <code>&lt; 0</code> (s1 menor).</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="sub">🎯 Funções, Ponteiros e Alocação Dinâmica (Stack vs. Heap)</div>
-  <div class="grid g2">
-    <div class="card bta">
-      <h3>Funções: Argumentos e Retorno</h3>
-      <ul>
-        <li>Pode ter múltiplos argumentos, mas retorna <strong>apenas um único valor</strong> (ou <code>void</code>). A função <code>main()</code> retorna <code>int</code> (<code>0</code> = sucesso; outro valor = erro).</li>
-        <li><strong>Tipos primitivos:</strong> Passagem por <em>cópia (valor)</em> — alterar dentro da função não muda a variável original.</li>
-        <li><strong>Vetores e Matrizes:</strong> Passam um <em>ponteiro para a primeira posição</em> — alterar dentro da função <strong>modifica o original</strong>!</li>
-      </ul>
-    </div>
-    <div class="card btr">
-      <h3>Ponteiros: <code>*</code> e <code>&amp;</code></h3>
-      <p>Ponteiros são variáveis que armazenam <strong>endereços de memória</strong> (podem iniciar com <code>NULL</code>).</p>
-      <ul>
-        <li><code>int *p;</code> — Declara ponteiro para inteiro.</li>
-        <li><code>&amp;var</code> — Operador de <strong>endereço</strong> (obtém onde <code>var</code> está na memória).</li>
-        <li><code>*p</code> — Operador de <strong>desreferência</strong> (acessa o valor guardado no endereço apontado).</li>
-      </ul>
-      <pre><code>int idade = 28;
-int *p = &amp;idade; // p guarda o endereço de idade
-printf("%d", *p); // imprime 28</code></pre>
-    </div>
-  </div>
-
-  <div class="tw">
-    <table>
-      <thead><tr><th>Memória</th><th>Alocação</th><th>Ciclo de Vida</th><th>Capacidade / Uso</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Stack (Pilha)</strong></td><td>Automática (variáveis locais sem <code>malloc</code>)</td><td>Morre automaticamente ao fim da função</td><td>Limitada; rápida; variáveis fixas</td></tr>
-        <tr><td><strong>Heap (Monte)</strong></td><td>Dinâmica com <code>malloc()</code></td><td>Só é liberada manualmente com <code>free()</code></td><td>Muito maior; matrizes dinâmicas, listas, pilhas, filas</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ==================== ABA 3: AULA 11 - INTRO OPENMP & AMDAHL ==================== -->
-<section id="a3" class="sec">
-  <div class="sh">
-    <div class="si" style="background:rgba(245,158,11,.12);color:var(--a5)">⚡</div>
-    <div>
-      <h2>3. Introdução à OpenMP, Concorrência e Lei de Amdahl (Aula 11)</h2>
-      <p>Limites do paralelismo · Sintaxe e compilação OpenMP · Processos vs. Multithreads · Modelo Fork-Join</p>
-    </div>
-  </div>
-
-  <div class="sub">📈 Lei de Amdahl (Limite Teórico do Speedup)</div>
-  <div class="hl hly">
-    <strong>Princípio:</strong> Nem toda tarefa é paralelizável (ex: 2 fornos não assam <em>1 bolo</em> na metade do tempo, mas assam <em>10 bolos</em> mais rápido). A Lei de Amdahl demonstra que o ganho máximo de velocidade (<strong>Speedup</strong>) é estritamente limitado pela <strong>fração sequencial</strong> do programa!
-  </div>
-  <div class="formula">
-    Speedup(n) = 1 / [ s + (1 &minus; s) / n ]
-  </div>
-  <div class="card bty">
-    <p>Onde: <strong><code>s</code></strong> = fração estritamente sequencial · <strong><code>1 &minus; s</code></strong> = fração paralelizável · <strong><code>n</code></strong> = número de processadores/núcleos.</p>
-    <p><strong>Exemplo da Aula:</strong> Se 95% de um programa é paralelizável, então <code>s = 0,05</code> (5%). Mesmo com infinitos núcleos (<code>n &rarr; &infin;</code>), o ganho máximo teórico é: <code>1 / 0,05 = 20×</code> mais rápido.</p>
-  </div>
-
-  <div class="sub">🛠️ OpenMP (Open Multi-Processing): Sintaxe e Compilação</div>
-  <div class="grid g2">
-    <div class="card bta">
-      <h3>Diretivas e Compilação</h3>
-      <p>API de memória compartilhada para <strong>C, C++ e Fortran</strong> baseada em diretivas de compilador (<code>#pragma</code>) e biblioteca <code>&lt;omp.h&gt;</code>.</p>
-      <pre><code>// Compilação obrigatória com -fopenmp:
-gcc -fopenmp codigo.c -o saida
-.\saida.exe</code></pre>
-      <pre><code>#include &lt;omp.h&gt;
-#include &lt;stdio.h&gt;
-
-int main() {
-  #pragma omp parallel num_threads(4)
-  {
-    int id = omp_get_thread_num();
-    printf("Ola da thread %d\n", id);
-  }
-  return 0;
-}</code></pre>
+    <div class="card btg">
+      <h3>02. Modelo Lógico</h3>
+      <p><strong>Estrutura detalhada:</strong> Quais atributos, chaves (PK/FK), tipos e regras de integridade existem?</p>
     </div>
     <div class="card btb">
-      <h3>Funções Essenciais e Modelo Fork-Join</h3>
+      <h3>03. Modelo Físico</h3>
+      <p><strong>Implementação:</strong> Como os dados serão efetivamente armazenados, indexados e tipados no SGBD?</p>
+    </div>
+  </div>
+
+  <div class="card bty" style="margin-top:1rem">
+    <h3>🔄 Processo de Modelagem (6 Etapas)</h3>
+    <p>
+      <span class="num">1</span><strong>Entidades</strong> (o que existe?) &rarr;
+      <span class="num">2</span><strong>Atributos</strong> (como descrever?) &rarr;
+      <span class="num">3</span><strong>Relacionamentos</strong> (como se conectam?) &rarr;
+      <span class="num">4</span><strong>Mapeamento</strong> (tudo associado?) &rarr;
+      <span class="num">5</span><strong>Chaves + Normalização</strong> (consistência) &rarr;
+      <span class="num">6</span><strong>Validação</strong> (atende ao negócio?)
+    </p>
+  </div>
+
+  <div class="sub">🔑 Fundamentos, Chaves, Normalização e Exemplo Prático</div>
+  <div class="grid g2">
+    <div class="card bta">
+      <h3>Entidade, Atributo, Relacionamento &amp; Chaves</h3>
       <ul>
-        <li><code>omp_get_thread_num()</code> — Retorna o ID inteiro da thread atual (<code>0</code> é a Master), muito usado para dividir tarefas.</li>
-        <li><code>omp_set_num_threads(N)</code> — Define o número de threads criadas (ou usar a cláusula <code>num_threads(N)</code> direto no <code>#pragma</code>).</li>
+        <li><strong>Entidade:</strong> Objeto/conceito relevante (ex: Cliente, Produto, Pedido).</li>
+        <li><strong>Atributo:</strong> Característica que descreve a entidade (ex: id, nome, e-mail).</li>
+        <li><strong>Relacionamento:</strong> Associação entre entidades com cardinalidade (ex: <code>Cliente 1:N Pedido</code>).</li>
+        <li><strong>Chave Primária (PK):</strong> Identifica unicamente cada registro (<code>Cliente.id = 101</code>).</li>
+        <li><strong>Chave Estrangeira (FK):</strong> Conecta uma tabela a outra (<code>Pedido.cliente_id &rarr; Cliente.id</code>).</li>
+        <li><strong>Normalização:</strong> Reduz redundâncias e anomalias, equilibrando consistência e desempenho.</li>
       </ul>
-      <div class="hl hlc" style="margin:.6rem 0 0;padding:.7rem .9rem">
-        <strong>Modelo Fork-Join:</strong> O programa inicia sequencialmente na <strong>Thread Master (ID 0)</strong>. Ao atingir <code>#pragma omp parallel</code> ocorre o <strong>Fork</strong> (cria/despacha um time de threads que executam o mesmo bloco). Ao final do bloco há uma barreira implícita (<strong>Join</strong>): todas aguardam as demais terminarem antes de retomar a execução sequencial.
+    </div>
+    <div class="card btg">
+      <h3>Exemplo Aplicado &amp; Benefícios</h3>
+      <div class="hl hlg" style="margin:.3rem 0 .7rem;padding:.65rem .9rem">
+        <strong>CLIENTE</strong> (<u>id PK</u>, nome, e-mail, data_cadastro) <strong>1 &mdash;&mdash; N</strong> <strong>PEDIDO</strong> (<u>id PK</u>, data, valor, <em>cliente_id FK</em>)
       </div>
+      <p><strong>Benefícios:</strong> Menos erros/inconsistências · Menor custo e retrabalho · Melhor documentação compartilhada · Mais desempenho em consultas · Comunicação entre dev/dados/BI · Mais agilidade.</p>
+      <p style="margin-top:.4rem"><strong>Ferramentas:</strong> erwin Data Modeler, ER/Studio, DbSchema, ERBuilder, HeidiSQL, Navicat, Toad e SQL Database Modeler.</p>
     </div>
-  </div>
-
-  <div class="sub">🔀 Concorrência: Processos vs. Subprocessos vs. Multithreads</div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Modelo</th><th>Memória &amp; Contexto</th><th>Comunicação / Custo</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Processos Independentes</strong></td><td>Sem vínculo criador/criado; novo PCB, espaço de endereçamento, hardware e software próprios.</td><td>Comunicação por mensagens; alto custo de criação.</td></tr>
-        <tr><td><strong>Subprocessos</strong></td><td>Hierarquia pai-filho; PCB e espaço de endereçamento próprios (compartilha quotas com pai).</td><td>Sincronização por mensagens; custo alto.</td></tr>
-        <tr><td><strong>Multithreads (OpenMP)</strong></td><td>Compartilham <strong>mesmo espaço de endereçamento, código, Heap e variáveis globais</strong>. Cada thread possui sua própria <strong>Stack e Registradores</strong>.</td><td>Comunicação rápida via variáveis compartilhadas; baixo custo. <strong>Risco:</strong> Condições de Corrida (<em>Race Conditions</em>, ex: saldo em conta conjunta).</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
-<!-- ==================== ABA 4: AULAS 12 E 13 - FALSE SHARING E SINCRONIZAÇÃO ==================== -->
-<section id="a4" class="sec">
-  <div class="sh">
-    <div class="si" style="background:rgba(244,63,94,.12);color:var(--a6)">🔥</div>
-    <div>
-      <h2>4. Falso Compartilhamento e Sincronização (Aulas 12 e 13)</h2>
-      <p>Memória Cache e False Sharing · Critical, Atomic, Barrier · Single, Master, Nowait · Sections</p>
-    </div>
-  </div>
-
-  <div class="sub">💥 Falso Compartilhamento (False Sharing) — Por que o Paralelo Ficou Mais Lento?</div>
-  <div class="hl hlr">
-    <strong>O Problema na Série Harmônica (V1):</strong> Ao criar um vetor compartilhado <code>double soma[4]</code> onde cada thread escreve apenas em <code>soma[id]</code>, parece não haver conflito. Porém, uma <strong>linha de cache típica tem 64 bytes</strong> (cabem 8 <code>double</code> de 8 bytes!). Como <code>soma[0..3]</code> ficam na <em>mesma linha de cache</em>, toda vez que a Thread 0 atualiza <code>soma[0]</code>, o hardware precisa invalidar e sincronizar a linha inteira nos caches dos outros núcleos — destruindo o desempenho!
-  </div>
-
-  <div class="grid g2">
-    <div class="card bty">
-      <h3>Solução Didática V2: Padding em Matriz</h3>
-      <p>Usar uma matriz <code>double soma[NUM_THREADS][8]</code> (8 colunas × 8 bytes = <strong>64 bytes por linha</strong>), acessando apenas <code>soma[id][0]</code>. Cada thread isola-se em sua própria linha de cache.</p>
-      <p><em>Limitação:</em> Prova o efeito da cache e acelera o código, mas desperdiça memória.</p>
-    </div>
-    <div class="card bta">
-      <h3>Solução V3: Variável Local + <code>critical</code> Fora do Laço</h3>
-      <p>Cada thread acumula em uma variável <strong>local (na Stack)</strong> durante todo o <code>for</code>, e só entra na região <code>#pragma omp critical</code> <strong>uma única vez ao final</strong> para somar na variável global!</p>
-      <p><strong>Regra de Ouro:</strong> Nunca coloque <code>critical</code> dentro de um laço com milhões de iterações — o custo de sincronização serializa o programa.</p>
-    </div>
-  </div>
-
-  <div class="sub">🔒 Diretivas de Sincronização de Alto Nível</div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Diretiva OpenMP</th><th>Comportamento</th><th>Barreira Implícita no Final?</th><th>Observações de Prova</th></tr></thead>
-      <tbody>
-        <tr><td><code>#pragma omp critical</code></td><td><strong>Exclusão mútua</strong>: apenas 1 thread por vez executa o bloco inteiro.</td><td>Não</td><td>Alto custo (overhead); manter fora de laços quentes.</td></tr>
-        <tr><td><code>#pragma omp atomic</code></td><td>Exclusão mútua otimizada por hardware apenas para <strong>atualizações simples de memória</strong> (<code>x++</code>, <code>+=</code>, <code>-=</code>).</td><td>Não</td><td>Mais leve e rápido que <code>critical</code>, mas só aceita uma expressão simples.</td></tr>
-        <tr><td><code>#pragma omp barrier</code></td><td>Todas as threads pausam e aguardam até que toda a equipe chegue neste ponto.</td><td>Sim (é a barreira)</td><td>Usada quando uma etapa depende do resultado completo anterior (ex: vetor A pronto).</td></tr>
-        <tr><td><code>#pragma omp single</code></td><td>Apenas <strong>1 thread qualquer</strong> (a primeira que chegar) executa o bloco.</td><td><strong>Sim</strong></td><td>Use <code>nowait</code> para remover a barreira se as demais puderem seguir.</td></tr>
-        <tr><td><code>#pragma omp master</code></td><td>Apenas a <strong>thread Master (ID == 0)</strong> executa o bloco.</td><td><strong>NÃO</strong></td><td>Diferença clássica de prova: <code>single</code> tem barreira, <code>master</code> não tem!</td></tr>
-        <tr><td><code>nowait</code> (cláusula)</td><td>Remove a barreira implícita ao final de construções como <code>single</code>, <code>for</code> ou <code>sections</code>.</td><td>Remove barreira</td><td>Ex: <code>#pragma omp single nowait</code>.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="sub">🔀 Paralelização Sem Laços: <code>sections</code> e <code>section</code></div>
-  <div class="card btv">
-    <p>Permite atribuir <strong>blocos estruturados / funções diferentes</strong> para serem executados em paralelo por threads distintas (paralelismo funcional). Possui <strong>barreira implícita</strong> ao final de <code>sections</code>.</p>
-    <pre><code>#pragma omp parallel
-{
-  #pragma omp sections
-  {
-    #pragma omp section
-    { tarefa_A(); }
-
-    #pragma omp section
-    { tarefa_B(); }
-  } // Barreira implícita aqui (a menos que use nowait)
-}</code></pre>
-  </div>
-</section>
-
-<!-- ==================== ABA 5: AULA 14 - LAÇOS PARALELOS ==================== -->
-<section id="a5" class="sec">
-  <div class="sh">
-    <div class="si" style="background:rgba(59,130,246,.12);color:var(--a4)">🔄</div>
-    <div>
-      <h2>5. Laços Paralelos, Redução e Escalonamento (Aula 14)</h2>
-      <p>omp for · Independência de iterações · collapse(n) · reduction · Políticas de schedule</p>
-    </div>
-  </div>
-
-  <div class="sub">🔁 Diretiva <code>#pragma omp for</code> e <code>parallel for</code></div>
-  <div class="grid g2">
-    <div class="card btc">
-      <h3>Regras Fundamentais</h3>
-      <ul>
-        <li>Instrui o compilador a dividir automaticamente as iterações do <code>for</code> entre as threads da equipe.</li>
-        <li>Forma compacta: <code>#pragma omp parallel for</code> (quando o laço é o único comando da região paralela).</li>
-        <li><strong>Restrição:</strong> O índice do <code>omp for</code> <strong>não aceita tipo <code>double</code></strong> (apenas inteiros/ponteiros).</li>
-        <li>A variável de controle <code>i</code> é <strong>privada por padrão</strong> (pode ser declarada explicitamente com <code>private(i)</code>).</li>
-      </ul>
-    </div>
-    <div class="card btr">
-      <h3>Independência &amp; Laços Aninhados (<code>collapse</code>)</h3>
-      <ul>
-        <li><strong>Independência obrigatória:</strong> Uma iteração não pode depender do valor calculado na iteração anterior (ex: <code>j</code> acumulado). Solução: tornar <code>j</code> privado e recalculá-lo em função direta de <code>i</code>.</li>
-        <li><strong><code>collapse(n)</code>:</strong> Para laços aninhados sem dependência (especialmente com desbalanceamento no laço interno), achata <code>n</code> laços em um único espaço de tamanho <code>N * M</code> e distribui entre as threads.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="sub">➕ Redução (<code>reduction</code>) — A Forma Mais Limpa de Acumular</div>
-  <div class="hl hlg">
-    <strong>Como funciona <code>reduction(op : lista)</code>:</strong> Cria automaticamente uma <strong>cópia privada</strong> da variável em cada thread, inicializada com o <strong>elemento neutro</strong> da operação (ex: <code>0</code> para <code>+</code>, <code>1</code> para <code>*</code>). Ao final do laço, combina todas as cópias parciais na variável global sem condição de corrida e sem falso compartilhamento!
-  </div>
-  <div class="grid g2">
-    <div class="card bta">
-      <h3>Operadores Suportados em C/C++</h3>
-      <p>
-        <span class="tag tag-g">+</span>
-        <span class="tag tag-g">-</span>
-        <span class="tag tag-g">*</span>
-        <span class="tag tag-c">max</span>
-        <span class="tag tag-c">min</span>
-        <span class="tag tag-v">&amp; (AND bit)</span>
-        <span class="tag tag-v">| (OR bit)</span>
-        <span class="tag tag-v">^ (XOR bit)</span>
-        <span class="tag tag-y">&amp;&amp;</span>
-        <span class="tag tag-y">||</span>
-      </p>
-    </div>
-    <div class="card btb">
-      <h3>Série Harmônica — Versão V5 Simplificada</h3>
-      <pre><code>double soma = 0.0;
-#pragma omp parallel for reduction(+:soma)
-for (long long i = 1; i &lt;= 1000000000; i++) {
-    soma += 1.0 / i;
-}</code></pre>
-    </div>
-  </div>
-
-  <div class="sub">⚖️ Escalonamento de Iterações: Cláusula <code>schedule</code></div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Política de Schedule</th><th>Funcionamento</th><th>Quando Utilizar?</th></tr></thead>
-      <tbody>
-        <tr><td><code>schedule(static[,chunk])</code></td><td>Divide iterações em blocos fixos de tamanho <code>chunk</code> de forma pré-determinada antes do laço.</td><td><strong>Cargas homogêneas / previsíveis</strong> (todas as iterações levam tempo similar). Menor overhead.</td></tr>
-        <tr><td><code>schedule(dynamic[,chunk])</code></td><td>Threads pegam um <code>chunk</code> de uma fila sob demanda; quem termina antes pega o próximo.</td><td><strong>Cargas imprevisíveis / desbalanceadas</strong> (custo por iteração varia muito). Maior overhead de fila.</td></tr>
-        <tr><td><code>schedule(guided[,chunk])</code></td><td>Dinâmico que começa distribuindo <strong>blocos grandes</strong> e reduz gradualmente até o tamanho mínimo <code>chunk</code>.</td><td>Cargas variáveis onde se deseja <strong>reduzir o overhead</strong> do escalonamento <code>dynamic</code>.</td></tr>
-        <tr><td><code>schedule(runtime)</code></td><td>Define a política em tempo de execução via variável de ambiente <code>OMP_SCHEDULE</code> ou <code>omp_set_schedule()</code>.</td><td>Testes e benchmarks sem precisar recompilar o código.</td></tr>
-        <tr><td><code>schedule(auto)</code></td><td>Delega a decisão totalmente para o compilador/biblioteca em tempo de execução.</td><td>Quando não se sabe previamente qual política é ideal.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ==================== ABA 6: AULA 15 - TASKS, ESCOPO E SIMD ==================== -->
+<!-- ==================== ABA 2: AULA 6 - ARMAZENAMENTO ==================== -->
 <section id="a6" class="sec">
   <div class="sh">
-    <div class="si" style="background:rgba(168,85,247,.12);color:var(--a7)">🧩</div>
+    <div class="si" style="background:rgba(16,185,129,.12);color:var(--a3)">💾</div>
     <div>
-      <h2>6. OpenMP Tasks, Compartilhamento de Dados e SIMD (Aula 15)</h2>
-      <p>Tarefas assíncronas e recursão · shared, private, firstprivate, lastprivate · Vetorização SIMD</p>
+      <h2>2. Armazenamento e Operações de Dados (Aula 6)</h2>
+      <p>Ciclo de vida · File vs. Block vs. Object Storage · RDBMS vs. NoSQL · DW vs. Data Lake · Backup, RTO/RPO e Tiering</p>
     </div>
   </div>
 
-  <div class="sub">📋 OpenMP Tasks (<code>#pragma omp task</code> e <code>taskwait</code>)</div>
-  <div class="grid g2">
-    <div class="card btv">
-      <h3>Conceito e Padrão de Criação</h3>
-      <ul>
-        <li><strong>Tasks</strong> são unidades de trabalho independentes executadas dinamicamente (imediatamente ou atrasadas) por qualquer thread livre da equipe. Ideais para <strong>recursão, árvores e listas encadeadas</strong>.</li>
-        <li>Normalmente criadas dentro de <code>#pragma omp parallel</code> + <code>#pragma omp single</code> (uma thread gera as tarefas e as demais executam).</li>
-        <li><strong>Sem barreira automática:</strong> Use <code>#pragma omp taskwait</code> para esperar todas as tasks filhas concluírem antes de usar seus resultados!</li>
-      </ul>
-    </div>
-    <div class="card bta">
-      <h3>Exemplo Clássico: Fibonacci Recursivo</h3>
-      <pre><code>int fib(int n) {
-  int x, y;
-  if (n &lt; 2) return n;
-  #pragma omp task shared(x) firstprivate(n)
-  x = fib(n - 1);
-  #pragma omp task shared(y) firstprivate(n)
-  y = fib(n - 2);
-  #pragma omp taskwait // Aguarda x e y ficarem prontos
-  return x + y;
-}
-// Chamada na main:
-#pragma omp parallel
-#pragma omp single
-res = fib(30);</code></pre>
-    </div>
+  <div class="hl hlg">
+    <strong>Definição:</strong> Inclui o design, implementação e suporte de dados armazenados para maximizar seu valor ao longo de todo o <strong>ciclo de vida</strong> (da criação/aquisição ao descarte). Divide-se em 2 sub-atividades: <strong>Suporte a Banco de Dados</strong> e <strong>Suporte à Tecnologia de Banco de Dados</strong>. Benefícios: redução de <strong>CapEx</strong> e <strong>OpEx</strong>, gestão centralizada, escalabilidade e melhor desempenho/UX.
   </div>
 
-  <div class="sub">🔐 Cláusulas de Compartilhamento de Dados (Escopo de Variáveis)</div>
+  <div class="sub">🗄️ As 3 Categorias de Sistemas de Armazenamento</div>
   <div class="tw">
     <table>
-      <thead><tr><th>Cláusula</th><th>Cria cópia local?</th><th>Inicializa com valor original?</th><th>Altera a variável original?</th><th>Uso / Padrão</th></tr></thead>
+      <thead><tr><th>Categoria</th><th>Como Armazena</th><th>Ideal Para</th><th>Exemplos</th></tr></thead>
       <tbody>
-        <tr><td><code>shared(v)</code></td><td>Não (única na memória)</td><td>Usa o valor atual</td><td><strong>Sim</strong></td><td>Padrão para variáveis globais / declaradas fora da região paralela.</td></tr>
-        <tr><td><code>private(v)</code></td><td><strong>Sim</strong> (1 por thread)</td><td><strong>Não</strong> (lixo de memória)</td><td>Não</td><td>Variáveis temporárias de trabalho por thread.</td></tr>
-        <tr><td><code>firstprivate(v)</code></td><td><strong>Sim</strong> (1 por thread)</td><td><strong>Sim</strong> (copia valor inicial)</td><td>Não</td><td><strong>Padrão em <code>omp task</code></strong>; preserva o valor de entrada sem alterar a original.</td></tr>
-        <tr><td><code>lastprivate(v)</code></td><td><strong>Sim</strong> (1 por thread)</td><td><strong>Não</strong></td><td><strong>Sim</strong> (copia o valor da <em>última</em> iteração/seção)</td><td>Quando precisa recuperar o resultado final do último passo de um <code>for</code> ou <code>sections</code>.</td></tr>
+        <tr><td><strong>File Storage (Arquivos)</strong></td><td>Hierarquia de arquivos e pastas; acesso via <strong>NFS / SMB</strong>.</td><td>Documentos, fotos, vídeos e logs (simples, mas ruim para análises em larga escala).</td><td>Windows File Server, <strong>NAS</strong>, HDFS</td></tr>
+        <tr><td><strong>Block Storage (Blocos)</strong></td><td>Divide dados em pequenos blocos independentes de <strong>baixa latência</strong>.</td><td>Bancos de dados, máquinas virtuais e sistemas financeiros de alta velocidade.</td><td><strong>SAN</strong>, Amazon EBS</td></tr>
+        <tr><td><strong>Object Storage (Objetos)</strong></td><td>Objetos com <strong>metadados e IDs exclusivos</strong> (espinha dorsal da nuvem).</td><td>Volumes massivos de dados não estruturados, backups, vídeos, imagens e logs.</td><td><strong>Amazon S3</strong>, Azure Blob, Google Cloud Storage</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="sub">🚀 Instruções SIMD (Single Instruction, Multiple Data)</div>
-  <div class="hl hlc">
-    <strong>Vetorização em Hardware:</strong> Diferente do modelo escalar <strong>SISD</strong> (1 instrução sobre 1 dado), processadores modernos possuem <strong>unidades vetoriais SIMD</strong> que aplicam uma única instrução simultaneamente sobre <strong>2, 4, 8 ou mais elementos independentes</strong> (ex: soma de vetores <code>C[i] = A[i] + B[i]</code>).
-  </div>
+  <div class="sub">🧠 Modelos de Banco de Dados &amp; Arquiteturas Analíticas</div>
   <div class="grid g2">
+    <div class="card bta">
+      <h3>Relacionais (RDBMS) vs. Não Relacionais (NoSQL)</h3>
+      <ul>
+        <li><strong>RDBMS (SQL):</strong> Dados em tabelas com relacionamentos claros e precisão rigorosa. Ex: <em>MySQL, Oracle, PostgreSQL, SQL Server</em>.</li>
+        <li><strong>NoSQL:</strong> Flexível, sem tabelas fixas, alta escalabilidade para web, mobile, IoT e Big Data. Ex: <em>MongoDB, Redis, Cassandra, Neo4j</em>.</li>
+      </ul>
+    </div>
+    <div class="card btv">
+      <h3>Data Warehouse vs. Data Lake &amp; Tendências</h3>
+      <ul>
+        <li><strong>Data Warehouse:</strong> Dados <strong>estruturados e limpos</strong> focados em BI, relatórios e KPIs (<em>Snowflake, BigQuery, Redshift</em>).</li>
+        <li><strong>Data Lake:</strong> Guarda <strong>dados brutos e não estruturados</strong> para IA, ML e análises exploratórias (<em>Hadoop, Azure Data Lake</em>).</li>
+        <li><strong>Híbrido:</strong> Local + Nuvem (<em>AWS Outposts, Azure Stack</em>). <strong>Descentralizado (Web3):</strong> <em>IPFS, Filecoin</em>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub">🛡️ Proteção, Ciclo de Vida (Tiering) e Otimização</div>
+  <div class="grid g3">
+    <div class="card btr">
+      <h3>Backup, RTO e RPO</h3>
+      <ul>
+        <li><strong>Full (Completo):</strong> Copia tudo.</li>
+        <li><strong>Incremental:</strong> Apenas mudanças desde o último backup.</li>
+        <li><strong>Diferencial:</strong> Mudanças desde o último Full.</li>
+        <li><strong>Arquivamento:</strong> Longo prazo / raro acesso.</li>
+        <li><strong>RTO:</strong> Reduzir <em>tempo de inatividade</em>.</li>
+        <li><strong>RPO:</strong> Minimizar <em>perda de dados</em>.</li>
+      </ul>
+    </div>
+    <div class="card bty">
+      <h3>Segurança &amp; Camadas (Tiering)</h3>
+      <ul>
+        <li>Criptografia <strong>em repouso e em trânsito</strong>.</li>
+        <li>Controle de acesso (<strong>RBAC / IAM</strong>) e conformidade (<strong>LGPD, GDPR, HIPAA</strong>).</li>
+        <li><strong>Armazenamento em Camadas:</strong> <strong>Hot</strong> (acesso frequente) &rarr; <strong>Warm</strong> &rarr; <strong>Cold</strong> (frio/barato) para otimizar custos.</li>
+      </ul>
+    </div>
     <div class="card btb">
-      <h3>Diretiva <code>#pragma omp simd</code></h3>
-      <p>Garante ao compilador que as iterações não têm dependência e podem ser vetorizadas em registradores SIMD:</p>
-      <pre><code>#pragma omp simd
-for (int i = 0; i &lt; N; i++) {
-    C[i] = A[i] + B[i];
-}</code></pre>
+      <h3>Otimização &amp; Operação Diária</h3>
+      <ul>
+        <li><strong>Métricas monitoradas:</strong> <strong>IOPS</strong>, <strong>latência</strong> e <strong>throughput</strong>.</li>
+        <li><strong>Técnicas:</strong> Cache, compressão e <strong>deduplicação</strong>.</li>
+        <li><strong>Boas práticas:</strong> Automação, consolidação de pools de armazenamento e monitoramento contínuo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABA 3: AULA 7 - SEGURANÇA ==================== -->
+<section id="a7" class="sec">
+  <div class="sh">
+    <div class="si" style="background:rgba(244,63,94,.12);color:var(--a6)">🔐</div>
+    <div>
+      <h2>3. Segurança de Dados (Aula 7)</h2>
+      <p>Impacto financeiro (IBM 2024–2025) · Objetivos &amp; Princípios · Tipos × Riscos · Atividades e 9 Melhores Práticas</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    "Segurança de Dados é o processo de proteção de informações digitais contra acesso não autorizado, corrupção ou roubo ao longo de todo o seu ciclo de vida."
+  </div>
+
+  <div class="sub">📉 Impacto de Violações — Relatório IBM 2024–2025</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">US$ 4,44 Mi</div><div class="lbl">Custo médio global em 2025 (~US$ 160/registro)</div></div>
+    <div class="kpi"><div class="val">US$ 7,42 Mi</div><div class="lbl">Setor de Saúde (mais caro há 12 anos; +64% em publicidade)</div></div>
+    <div class="kpi"><div class="val">US$ 5,01 Mi</div><div class="lbl">Se levar &gt; 200 dias para conter o vazamento</div></div>
+    <div class="kpi"><div class="val">US$ 4,80 Mi</div><div class="lbl">Phishing — vetor inicial mais custoso</div></div>
+    <div class="kpi"><div class="val">US$ 375 Mi</div><div class="lbl">Mega-violações (50–60M registros em 2024)</div></div>
+  </div>
+  <div class="hl hlr">
+    <strong>Outros dados do relatório:</strong> EUA (US$ 10,22M) e Oriente Médio (US$ 7,29M) têm os maiores custos · <strong>51% dos custos</strong> ocorrem no 1º ano pós-incidente · Conformidade ruim eleva o custo médio para <strong>US$ 4,62M</strong>.
+  </div>
+
+  <div class="sub">🎯 Objetivos, Princípios e 3 Etapas de Governança</div>
+  <div class="grid g2">
+    <div class="card bta">
+      <h3>4 Objetivos &amp; 6 Princípios</h3>
+      <p><strong>Objetivos:</strong> (1) Habilitar acesso apropriado e prevenir não autorizados · (2) Conformidade legal/regulatória · (3) Políticas de privacidade e confidencialidade · (4) Requisitos de privacidade dos stakeholders.</p>
+      <p style="margin-top:.4rem"><strong>6 Princípios:</strong> <span class="tag tag-c">Colaboração</span> <span class="tag tag-c">Abordagem Empresarial</span> <span class="tag tag-g">Gestão Proativa</span> <span class="tag tag-g">Responsabilidade Clara</span> <span class="tag tag-v">Orientado a Metadados</span> <span class="tag tag-y">Redução de Exposição</span></p>
+    </div>
+    <div class="card bty">
+      <h3>3 Atividades Principais (Etapas 6.1 a 6.3)</h3>
+      <ol>
+        <li><strong>Identificar Requisitos:</strong> Requisitos de Negócio + Requisitos Regulatórios.</li>
+        <li><strong>Definir Políticas:</strong> Política Empresarial, Política de TI e Política de Dados.</li>
+        <li><strong>Definir Padrões:</strong> Níveis de confidencialidade, categorias regulatórias, papéis/funções, avaliação de riscos atuais, controles e procedimentos.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sub">🛡️ 8 Tipos de Proteção × 8 Riscos Principais</div>
+  <div class="grid g2">
+    <div class="card btg">
+      <h3 style="color:var(--a3)">Tipos de Segurança de Dados</h3>
+      <ul>
+        <li>Controles de Acesso &amp; Autenticação</li>
+        <li>Criptografia de Dados &amp; <strong>Mascaramento de Dados</strong></li>
+        <li>Backup &amp; Recuperação · Resiliência de Dados</li>
+        <li>Eliminação Segura de Dados · Segurança Integrada</li>
+      </ul>
+    </div>
+    <div class="card btr">
+      <h3 style="color:var(--a6)">8 Riscos Principais</h3>
+      <ol>
+        <li>Exposição Acidental de Dados</li>
+        <li>Phishing &amp; Engenharia Social</li>
+        <li>Malware &amp; Ransomware</li>
+        <li>Ameaças Internas (<em>Insider Threats</em>)</li>
+        <li>Ataques de Senha (<em>Password Attack</em>)</li>
+        <li>Negação de Serviço (<strong>DoS / DDoS</strong>)</li>
+        <li><strong>Man-in-the-Middle (MITM)</strong> &amp; <strong>SQL Injection</strong></li>
+        <li>Exploits de Dia Zero (<strong>Zero-day</strong>)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sub">✅ 9 Melhores Práticas Operacionais</div>
+  <div class="card bta">
+    <p>
+      <span class="num">1</span><strong>Educação de Funcionários</strong> (treinamento contínuo) ·
+      <span class="num">2</span><strong>Políticas de Ameaças Internas</strong> ·
+      <span class="num">3</span><strong>Simulações de Phishing</strong> ·
+      <span class="num">4</span><strong>Backup Regular e Testado</strong> ·
+      <span class="num">5</span><strong>Atualizar Sistemas/Patches</strong> ·
+      <span class="num">6</span><strong>Utilizar HTTPS</strong> ·
+      <span class="num">7</span><strong>Manter Conformidade</strong> ·
+      <span class="num">8</span><strong>Autenticação Multifator (MFA)</strong> ·
+      <span class="num">9</span><strong>Desenvolvimento Seguro (Secure Coding)</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ==================== ABA 4: AULA 8 - INTEGRAÇÃO ==================== -->
+<section id="a8" class="sec">
+  <div class="sh">
+    <div class="si" style="background:rgba(168,85,247,.12);color:var(--a7)">🔗</div>
+    <div>
+      <h2>4. Integração de Dados e Paradigmas ETL vs. ELT (Aula 8)</h2>
+      <p>Fonte única de verdade · 6 Técnicas de integração · ETL × ELT · Ferramentas e Melhores Práticas</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    "A Integração de Dados é o processo de consolidar dados de diferentes fontes em uma visão única e unificada para uma gestão de dados eficiente." — <em>Estudo de Caso Empresa A: integrar Salesforce + Fornecedor Externo + Banco Interno + Financeiro + Marketing em uma <strong>única fonte de verdade</strong>.</em>
+  </div>
+
+  <div class="hl hlv">
+    <strong>6 Benefícios de Negócio:</strong> Visão completa de BI · Maior eficiência e ROI (elimina coleta manual) · Melhor experiência (clientes/funcionários/parceiros) · Colaboração entre departamentos · <strong>Elimina silos de dados</strong> · Qualidade e redução de erros.
+  </div>
+
+  <div class="sub">⚙️ As 6 Técnicas de Integração de Dados (Comparativo Completo)</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Técnica</th><th>Exemplo Prático da Aula</th><th>Prós</th><th>Contras</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Manual</strong></td><td>Analista baixa CSV do Shopify e copia/cola no Excel financeiro.</td><td>Baixo custo · Controle total</td><td>Sem escala · Alto erro humano</td></tr>
+        <tr><td><strong>2. Middleware</strong></td><td>Banco digital com <strong>Kafka / RabbitMQ</strong> enviando eventos para antifraude e extrato.</td><td>Melhor transmissão/streaming · Conecta sistemas</td><td>Manutenção contínua · Funcionalidade limitada em certos cenários</td></tr>
+        <tr><td><strong>3. Baseada em Aplicações</strong></td><td>CRM (Salesforce/HubSpot) integrado via scripts customizados ao ERP.</td><td>Processos simplificados · Menor uso de recursos</td><td>Manutenção difícil · Resultados inconsistentes · Config complexa</td></tr>
+        <tr><td><strong>4. Acesso Uniforme</strong></td><td>Portal consulta simultaneamente por CPF vendas, suporte e faturamento sem duplicar.</td><td>Menor armazenamento · Visão simplificada</td><td>Desafios de integridade · <strong>Sobrecarga nos sistemas de origem</strong></td></tr>
+        <tr><td><strong>5. Armazenamento Comum (DW)</strong></td><td>ETLs noturnos consolidando lojas/logística no <strong>Snowflake / BigQuery</strong>.</td><td>Reduz carga na origem · Versionamento · Dados limpos</td><td>Custos elevados de armazenamento e manutenção</td></tr>
+        <tr><td><strong>6. Virtualização (Views)</strong></td><td><strong>Denodo</strong> conectando SQL local, AWS S3 e APIs sem mover dados.</td><td>Sem mover dados · Altamente escalável · Sem manutenção múltipla</td><td>Custo elevado de tecnologia/licenciamento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub">🔄 Paradigmas de Processamento: ETL vs. ELT</div>
+  <div class="grid g2">
+    <div class="card bty">
+      <h3>ETL (Extract &rarr; Transform &rarr; Load)</h3>
+      <p>Dados são extraídos, <strong>transformados em um servidor intermediário</strong> e só depois carregados no destino.</p>
+      <ul>
+        <li><strong>Conformidade:</strong> Limpa/mascara dados sensíveis <em>antes</em> do armazenamento (GDPR, HIPAA, CCPA).</li>
+        <li><strong>Implementação &amp; Maturidade:</strong> Ecossistema amplo, documentação rica e histórico consolidado.</li>
+      </ul>
     </div>
     <div class="card bta">
-      <h3>Combinando Threads + Vetorização + Collapse</h3>
-      <p>É possível combinar paralelismo multicore (<code>parallel for</code>), achatamento de laços (<code>collapse</code>) e vetorização (<code>simd</code>):</p>
-      <pre><code>#pragma omp parallel for simd collapse(2)
-for (int i = 0; i &lt; N; i++)
-  for (int j = 0; j &lt; M; j++)
-    C[i][j] = A[i][j] + B[i][j];</code></pre>
+      <h3>ELT (Extract &rarr; Load &rarr; Transform)</h3>
+      <p>Dados são extraídos, <strong>carregados diretamente no destino</strong> e transformados usando o poder da <strong>nuvem</strong>.</p>
+      <ul>
+        <li><strong>Velocidade:</strong> Disponível mais rápido no Data Warehouse sem camada prévia.</li>
+        <li><strong>Manutenção &amp; Custo:</strong> Fluxos contínuos automatizados; nuvem sob demanda evita hardware local caro.</li>
+      </ul>
     </div>
+  </div>
+
+  <div class="sub">🧰 Ferramentas e 6 Melhores Práticas em Integração</div>
+  <div class="grid g2">
+    <div class="card btb">
+      <h3>Ecossistema de Ferramentas</h3>
+      <ul>
+        <li><strong>On-premise:</strong> Oracle Data Service Integrator · Informatica PowerCenter · IBM InfoSphere Information Server.</li>
+        <li><strong>Nuvem:</strong> SnapLogic · Talend Cloud Integration.</li>
+        <li><strong>Open-source:</strong> Talend Open Studio · Tibco Jaspersoft.</li>
+      </ul>
+    </div>
+    <div class="card btg">
+      <h3>6 Recomendações Estratégicas</h3>
+      <ol>
+        <li>Identificar necessidades de negócio primeiro.</li>
+        <li>Incluir especialistas internos de negócio na equipe.</li>
+        <li>Considerar objetivos de longo prazo.</li>
+        <li>Avaliar o <strong>Custo Total de Propriedade (TCO)</strong>.</li>
+        <li>Evitar soluções excessivamente complexas.</li>
+        <li>Escolher uma solução flexível e escalável.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABA 5: GUIA RÁPIDO DE PROVA ==================== -->
+<section id="a9" class="sec">
+  <div class="sh">
+    <div class="si" style="background:rgba(245,158,11,.12);color:var(--a5)">🎯</div>
+    <div>
+      <h2>5. Guia Rápido de Revisão para Prova</h2>
+      <p>Tabela-resumo dos conceitos que mais geram pegadinhas nas 4 aulas</p>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Par Comparado</th><th>Atenção na Diferença!</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Modelagem × Arquitetura</strong></td><td>Modelagem = <em>como os dados se relacionam</em> (entidades/chaves). Arquitetura = <em>onde e como vivem</em> (plataformas/infra).</td></tr>
+        <tr><td><strong>Conceitual × Lógico × Físico</strong></td><td>Conceitual (negócio) &rarr; Lógico (atributos, PK/FK, regras) &rarr; Físico (implementação no SGBD).</td></tr>
+        <tr><td><strong>File × Block × Object</strong></td><td>File = pastas/NFS/SMB · Block = blocos rápidos/SAN/EBS (BDs) · Object = nuvem/metadados/S3 (não estruturados).</td></tr>
+        <tr><td><strong>Data Warehouse × Data Lake</strong></td><td>DW = dados <strong>estruturados/limpos</strong> para BI/KPIs. Data Lake = dados <strong>brutos</strong> para IA/ML.</td></tr>
+        <tr><td><strong>RTO × RPO</strong></td><td><strong>RTO</strong> = tempo máximo de inatividade (<em>Recovery Time</em>). <strong>RPO</strong> = perda máxima aceitável de dados (<em>Recovery Point</em>).</td></tr>
+        <tr><td><strong>ETL × ELT</strong></td><td><strong>ETL</strong> transforma <em>antes</em> de carregar (melhor para conformidade/limpeza prévia). <strong>ELT</strong> carrega <em>antes</em> e transforma na nuvem (mais rápido/elástico).</td></tr>
+        <tr><td><strong>Acesso Uniforme × Virtualização</strong></td><td>Ambos evitam duplicação, mas Acesso Uniforme sobrecarrega sistemas de origem; Virtualização usa camada dedicada (ex: Denodo) com alta escalabilidade e licença cara.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub">🧠 Como Pensar Como um Modelador (6 Perguntas — Aula 5)</div>
+  <div class="card bta">
+    <ol>
+      <li>O que o negócio precisa guardar?</li>
+      <li>Quais são os objetos (entidades) importantes?</li>
+      <li>Quais características (atributos) descrevem esses objetos?</li>
+      <li>Como eles se relacionam (cardinalidade)?</li>
+      <li>Como garantir integridade e reduzir redundância (chaves + normalização)?</li>
+      <li>Como isso será implementado fisicamente no SGBD?</li>
+    </ol>
   </div>
 </section>
 
